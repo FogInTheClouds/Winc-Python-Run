@@ -1,0 +1,9 @@
+/target/
+/dist/
+/plugin/winc-python-run.exe
+/plugins/python-run/winc-python-run.exe
+/xtask/target/
+__pycache__/
+*.pyc
+*.log
+*.tmp

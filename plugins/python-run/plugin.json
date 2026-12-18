@@ -1,0 +1,230 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "local.winc-python-run",
+  "name": "Python Run",
+  "version": "1.0.0",
+  "winc": ">=0.3.601",
+  "license": "GPL-3.0-or-later",
+  "platforms": ["windows"],
+  "description": "右键运行 Python，按项目选择解释器。支持贴靠或浮动的 Run 窗口、多个运行标签、交互输入、日志查找和停止任务。",
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/winc-python-run.exe",
+      "args": [
+        "--winc"
+      ]
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "run",
+        "title": "Run · 运行 Python 文件",
+        "command": "${plugin:dir}/winc-python-run.exe",
+        "args": [
+          "--winc",
+          "run",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "cwd": "${plugin:dir}",
+        "shell": false,
+        "in": "background",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "id": "choose",
+        "title": "Python 解释器…",
+        "command": "${plugin:dir}/winc-python-run.exe",
+        "args": [
+          "--winc",
+          "choose",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "cwd": "${plugin:dir}",
+        "shell": false,
+        "in": "background",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "id": "show",
+        "title": "显示 / 收起 Run 窗口",
+        "command": "${plugin:dir}/winc-python-run.exe",
+        "args": [
+          "--winc",
+          "show",
+          "@panel",
+          "${project:root}"
+        ],
+        "cwd": "${plugin:dir}",
+        "shell": false,
+        "in": "background",
+        "when": {
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "id": "stop",
+        "title": "停止当前 Run 进程",
+        "command": "${plugin:dir}/winc-python-run.exe",
+        "args": [
+          "--winc",
+          "stop",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "cwd": "${plugin:dir}",
+        "shell": false,
+        "in": "background",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "run",
+        "title": "运行当前文件                  Ctrl+Shift+F10",
+        "where": [
+          "editor",
+          "file",
+          "tab"
+        ],
+        "icon": "winc:run",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "command": "show",
+        "title": "显示 / 收起 Run 窗口                     Alt+4",
+        "where": [
+          "editor",
+          "file",
+          "tab"
+        ],
+        "icon": "winc:launch",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "run",
+        "title": "Run Python (Ctrl+Shift+F10)",
+        "where": "tabBar",
+        "icon": "winc:launch",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "command": "show",
+        "title": "显示 / 收起 Run 窗口  (Alt+4)",
+        "where": "statusBar",
+        "when": {
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        },
+        "icon": "run.svg"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "run",
+        "key": "ctrl+shift+f10",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "command": "stop",
+        "key": "ctrl+f2",
+        "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      },
+      {
+        "command": "show",
+        "key": "alt+4",
+        "when": {
+          "platforms": [
+            "windows"
+          ],
+          "remote": false
+        }
+      }
+    ]
+  }
+}

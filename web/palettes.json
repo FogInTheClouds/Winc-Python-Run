@@ -1,0 +1,674 @@
+{
+  "winc-day": {
+    "dark": false,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#E9EBEF",
+      "card": "#FBFBFC",
+      "popup": "#FFFFFF",
+      "text": "#24272E",
+      "textMuted": "#5C6370",
+      "textDim": "#9AA0AB",
+      "accent": "#2B66D2",
+      "accentFill": "#2B66D2",
+      "selection": "#C9DCFA",
+      "warning": "#9A6200",
+      "error": "#C2373A",
+      "git": {
+        "modified": "#2B66D2",
+        "added": "#16805F"
+      },
+      "syntax": {
+        "text": "#24272E"
+      },
+      "ansi": {
+        "black": "#24272E",
+        "red": "#C23B3B",
+        "green": "#2E7D32",
+        "yellow": "#8A6400",
+        "blue": "#2563C9",
+        "magenta": "#8E3FB0",
+        "cyan": "#0F7480",
+        "white": "#6B7280",
+        "brightBlack": "#575E6A",
+        "brightRed": "#D14B4B",
+        "brightGreen": "#3C8F3F",
+        "brightYellow": "#9E7400",
+        "brightBlue": "#3577E0",
+        "brightMagenta": "#A052C4",
+        "brightCyan": "#1A8794",
+        "brightWhite": "#B4B9C2"
+      }
+    }
+  },
+  "winc-paper": {
+    "dark": false,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#EAE6DE",
+      "card": "#F7F4EE",
+      "popup": "#FCFAF6",
+      "text": "#2A2824",
+      "textMuted": "#5F5A52",
+      "textDim": "#9C968C",
+      "accent": "#2A62C8",
+      "accentFill": "#2A62C8",
+      "selection": "#D6E0EE",
+      "warning": "#935C00",
+      "error": "#BB3434",
+      "git": {
+        "modified": "#2A62C8",
+        "added": "#157A5A"
+      },
+      "syntax": {
+        "text": "#2A2824"
+      },
+      "ansi": {
+        "black": "#2A2824",
+        "red": "#BA3737",
+        "green": "#2C772F",
+        "yellow": "#846000",
+        "blue": "#245EC0",
+        "magenta": "#8A3CA9",
+        "cyan": "#0E6E7A",
+        "white": "#67625A",
+        "brightBlack": "#55504A",
+        "brightRed": "#C94646",
+        "brightGreen": "#388839",
+        "brightYellow": "#966E00",
+        "brightBlue": "#3370D6",
+        "brightMagenta": "#9A4FBC",
+        "brightCyan": "#18818D",
+        "brightWhite": "#B3ADA2"
+      }
+    }
+  },
+  "sky": {
+    "dark": false,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#EBECF0",
+      "card": "#FFFFFF",
+      "popup": "#FFFFFF",
+      "text": "#1E1F22",
+      "textMuted": "#6C707E",
+      "textDim": "#A8ADBD",
+      "accent": "#3574F0",
+      "accentFill": "#3574F0",
+      "selection": "#A6D2FF",
+      "warning": "#C27D04",
+      "error": "#E55765",
+      "git": {
+        "modified": "#3A6FD8",
+        "added": "#3E8F48"
+      },
+      "syntax": {
+        "text": "#080808"
+      },
+      "ansi": {
+        "black": "#000000",
+        "red": "#C7222D",
+        "green": "#067D17",
+        "yellow": "#9E7B0A",
+        "blue": "#1750EB",
+        "magenta": "#871094",
+        "cyan": "#00627A",
+        "white": "#6C707E",
+        "brightBlack": "#5E6066",
+        "brightRed": "#E55765",
+        "brightGreen": "#3E8F48",
+        "brightYellow": "#C27D04",
+        "brightBlue": "#3574F0",
+        "brightMagenta": "#A33EB5",
+        "brightCyan": "#0E8C9E",
+        "brightWhite": "#A8ADBD"
+      }
+    }
+  },
+  "paper": {
+    "dark": false,
+    "tintedTab": false,
+    "colors": {
+      "frame": "#F0F0F0",
+      "card": "#FFFFFF",
+      "popup": "#FFFFFF",
+      "text": "#3B3B3B",
+      "textMuted": "#6E6E6E",
+      "textDim": "#A0A0A0",
+      "accent": "#005FB8",
+      "accentFill": "#005FB8",
+      "selection": "#ADD6FF",
+      "warning": "#BF8803",
+      "error": "#C72E0F",
+      "git": {
+        "modified": "#1F7ACC",
+        "added": "#388A34"
+      },
+      "syntax": {
+        "text": "#1F1F1F"
+      },
+      "ansi": {
+        "black": "#000000",
+        "red": "#CD3131",
+        "green": "#1A7F1A",
+        "yellow": "#856A00",
+        "blue": "#0451A5",
+        "magenta": "#BC05BC",
+        "cyan": "#0598BC",
+        "white": "#555555",
+        "brightBlack": "#666666",
+        "brightRed": "#CD3131",
+        "brightGreen": "#14A314",
+        "brightYellow": "#B08600",
+        "brightBlue": "#0451A5",
+        "brightMagenta": "#BC05BC",
+        "brightCyan": "#0598BC",
+        "brightWhite": "#A5A5A5"
+      }
+    }
+  },
+  "vermilion": {
+    "dark": false,
+    "tintedTab": false,
+    "colors": {
+      "frame": "#EFF2F5",
+      "card": "#FFFFFF",
+      "popup": "#FFFFFF",
+      "text": "#1F2328",
+      "textMuted": "#656D76",
+      "textDim": "#8C959F",
+      "accent": "#0969DA",
+      "accentFill": "#1F883D",
+      "selection": "#B6DCFF",
+      "warning": "#9A6700",
+      "error": "#CF222E",
+      "git": {
+        "modified": "#0969DA",
+        "added": "#1A7F37"
+      },
+      "syntax": {
+        "text": "#1F2328"
+      },
+      "ansi": {
+        "black": "#24292F",
+        "red": "#CF222E",
+        "green": "#116329",
+        "yellow": "#4D2D00",
+        "blue": "#0969DA",
+        "magenta": "#8250DF",
+        "cyan": "#1B7C83",
+        "white": "#6E7781",
+        "brightBlack": "#57606A",
+        "brightRed": "#A40E26",
+        "brightGreen": "#1A7F37",
+        "brightYellow": "#633C01",
+        "brightBlue": "#218BFF",
+        "brightMagenta": "#A475F9",
+        "brightCyan": "#3192AA",
+        "brightWhite": "#8C959F"
+      }
+    }
+  },
+  "mist": {
+    "dark": false,
+    "tintedTab": false,
+    "colors": {
+      "frame": "#E8E8E9",
+      "card": "#FAFAFA",
+      "popup": "#FFFFFF",
+      "text": "#383A42",
+      "textMuted": "#696C77",
+      "textDim": "#A0A1A7",
+      "accent": "#4078F2",
+      "accentFill": "#4078F2",
+      "selection": "#E5E5E6",
+      "warning": "#C18401",
+      "error": "#E45649",
+      "git": {
+        "modified": "#4078F2",
+        "added": "#50A14F"
+      },
+      "syntax": {
+        "text": "#383A42"
+      },
+      "ansi": {
+        "black": "#383A42",
+        "red": "#E45649",
+        "green": "#50A14F",
+        "yellow": "#C18401",
+        "blue": "#4078F2",
+        "magenta": "#A626A4",
+        "cyan": "#0184BC",
+        "white": "#696C77",
+        "brightBlack": "#80838C",
+        "brightRed": "#CA1243",
+        "brightGreen": "#3E953A",
+        "brightYellow": "#986801",
+        "brightBlue": "#2F5BBB",
+        "brightMagenta": "#8B2A8A",
+        "brightCyan": "#016693",
+        "brightWhite": "#C8C8CA"
+      }
+    }
+  },
+  "veil-snow": {
+    "dark": false,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#EDEFF2",
+      "card": "#FCFCFD",
+      "popup": "#FFFFFF",
+      "text": "#14171C",
+      "textMuted": "#4C5462",
+      "textDim": "#717986",
+      "accent": "#194DA8",
+      "accentFill": "#194DA8",
+      "selection": "#C4D8F7",
+      "warning": "#5E3D00",
+      "error": "#831C16",
+      "git": {
+        "modified": "#194DA8",
+        "added": "#0F5D3E"
+      },
+      "syntax": {
+        "text": "#14171C"
+      },
+      "ansi": {
+        "black": "#14171C",
+        "red": "#942D19",
+        "green": "#164D2A",
+        "yellow": "#574000",
+        "blue": "#14408A",
+        "magenta": "#602E76",
+        "cyan": "#064B4E",
+        "white": "#565E6B",
+        "brightBlack": "#4C5462",
+        "brightRed": "#B3261E",
+        "brightGreen": "#1E6B3A",
+        "brightYellow": "#7A5A00",
+        "brightBlue": "#1A56B8",
+        "brightMagenta": "#7A3A96",
+        "brightCyan": "#08676B",
+        "brightWhite": "#B4B9C2"
+      }
+    }
+  },
+  "veil-linen": {
+    "dark": false,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#F0ECE4",
+      "card": "#FDFBF7",
+      "popup": "#FFFFFF",
+      "text": "#1C1814",
+      "textMuted": "#574E42",
+      "textDim": "#7D7365",
+      "accent": "#7C4307",
+      "accentFill": "#7C4307",
+      "selection": "#F0DDBF",
+      "warning": "#5E3D00",
+      "error": "#801F16",
+      "git": {
+        "modified": "#225097",
+        "added": "#305C26"
+      },
+      "syntax": {
+        "text": "#1C1814"
+      },
+      "ansi": {
+        "black": "#1C1814",
+        "red": "#90321C",
+        "green": "#334A13",
+        "yellow": "#5C3E00",
+        "blue": "#1F437B",
+        "magenta": "#6A2D5C",
+        "cyan": "#164B48",
+        "white": "#655C4F",
+        "brightBlack": "#574E42",
+        "brightRed": "#B02A1E",
+        "brightGreen": "#4A6B1C",
+        "brightYellow": "#7A5200",
+        "brightBlue": "#2A5CA8",
+        "brightMagenta": "#8A3A78",
+        "brightCyan": "#1F6A66",
+        "brightWhite": "#BDB5A8"
+      }
+    }
+  },
+  "winc-night": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#15171C",
+      "card": "#1B1E24",
+      "popup": "#23272E",
+      "text": "#D4D8DF",
+      "textMuted": "#959CA8",
+      "textDim": "#656C78",
+      "accent": "#78AEF2",
+      "accentFill": "#3D6FC4",
+      "selection": "#2C4468",
+      "warning": "#E2BA6A",
+      "error": "#F07F7F",
+      "git": {
+        "modified": "#72A7EC",
+        "added": "#5FBFA0"
+      },
+      "syntax": {
+        "text": "#D4D8DF"
+      },
+      "ansi": {
+        "black": "#2A2E36",
+        "red": "#EC7A7A",
+        "green": "#8EC48A",
+        "yellow": "#DDBB6E",
+        "blue": "#6FA6EE",
+        "magenta": "#C890D0",
+        "cyan": "#5FC6C2",
+        "white": "#C9CED6",
+        "brightBlack": "#6B7280",
+        "brightRed": "#F59A98",
+        "brightGreen": "#A6D6A0",
+        "brightYellow": "#EBCD88",
+        "brightBlue": "#91BCF5",
+        "brightMagenta": "#DAAAE0",
+        "brightCyan": "#80DAD6",
+        "brightWhite": "#EEF0F4"
+      }
+    }
+  },
+  "winc-slate": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#1E2127",
+      "card": "#252930",
+      "popup": "#2C3038",
+      "text": "#CED3DB",
+      "textMuted": "#99A0AC",
+      "textDim": "#6C7380",
+      "accent": "#7DB2F2",
+      "accentFill": "#4472C2",
+      "selection": "#35496B",
+      "warning": "#E2BD70",
+      "error": "#F08585",
+      "git": {
+        "modified": "#78ABEC",
+        "added": "#66C2A5"
+      },
+      "syntax": {
+        "text": "#CED3DB"
+      },
+      "ansi": {
+        "black": "#343943",
+        "red": "#EE8080",
+        "green": "#93C88F",
+        "yellow": "#DFBF74",
+        "blue": "#76ABEE",
+        "magenta": "#CC96D4",
+        "cyan": "#66CAC6",
+        "white": "#CED3DB",
+        "brightBlack": "#767D8A",
+        "brightRed": "#F6A09E",
+        "brightGreen": "#ABD9A5",
+        "brightYellow": "#ECD08E",
+        "brightBlue": "#97C0F5",
+        "brightMagenta": "#DCAFE2",
+        "brightCyan": "#86DCD8",
+        "brightWhite": "#F0F2F5"
+      }
+    }
+  },
+  "ink": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#101114",
+      "card": "#181A1E",
+      "popup": "#212328",
+      "text": "#DFE1E5",
+      "textMuted": "#8C9098",
+      "textDim": "#5F636B",
+      "accent": "#548AF7",
+      "accentFill": "#3574F0",
+      "selection": "#214283",
+      "warning": "#F2C55C",
+      "error": "#F75464",
+      "git": {
+        "modified": "#6C9FE8",
+        "added": "#73BD79"
+      },
+      "syntax": {
+        "text": "#BCBEC4"
+      },
+      "ansi": {
+        "black": "#2B2D30",
+        "red": "#F75464",
+        "green": "#5FB865",
+        "yellow": "#D6AE58",
+        "blue": "#548AF7",
+        "magenta": "#C77DBB",
+        "cyan": "#2AACB8",
+        "white": "#DFE1E5",
+        "brightBlack": "#6F737A",
+        "brightRed": "#FF7A86",
+        "brightGreen": "#73BD79",
+        "brightYellow": "#F2C55C",
+        "brightBlue": "#6BA0FF",
+        "brightMagenta": "#D896CB",
+        "brightCyan": "#4CC3CE",
+        "brightWhite": "#FFFFFF"
+      }
+    }
+  },
+  "ember": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#313335",
+      "card": "#2B2B2B",
+      "popup": "#3C3F41",
+      "text": "#BBBBBB",
+      "textMuted": "#8C8C8C",
+      "textDim": "#666666",
+      "accent": "#589DF6",
+      "accentFill": "#365880",
+      "selection": "#214283",
+      "warning": "#BBB529",
+      "error": "#FF6B68",
+      "git": {
+        "modified": "#6897BB",
+        "added": "#629755"
+      },
+      "syntax": {
+        "text": "#A9B7C6"
+      },
+      "ansi": {
+        "black": "#3C3F41",
+        "red": "#FF6B68",
+        "green": "#A8C023",
+        "yellow": "#D6BF55",
+        "blue": "#5394EC",
+        "magenta": "#AE8ABE",
+        "cyan": "#299999",
+        "white": "#BBBBBB",
+        "brightBlack": "#787878",
+        "brightRed": "#FF8785",
+        "brightGreen": "#B8D433",
+        "brightYellow": "#E8D06B",
+        "brightBlue": "#7EAEF1",
+        "brightMagenta": "#C69DD6",
+        "brightCyan": "#6CDADA",
+        "brightWhite": "#FFFFFF"
+      }
+    }
+  },
+  "midnight": {
+    "dark": true,
+    "tintedTab": false,
+    "colors": {
+      "frame": "#181A1C",
+      "card": "#121514",
+      "popup": "#1E2022",
+      "text": "#C0C2C1",
+      "textMuted": "#8C8E90",
+      "textDim": "#5E6163",
+      "accent": "#3FA2CC",
+      "accentFill": "#2A7BA3",
+      "selection": "#264F78",
+      "warning": "#CCA700",
+      "error": "#F48771",
+      "git": {
+        "modified": "#4F9FD6",
+        "added": "#73C991"
+      },
+      "syntax": {
+        "text": "#CCCCCC"
+      },
+      "ansi": {
+        "black": "#000000",
+        "red": "#CD3131",
+        "green": "#0DBC79",
+        "yellow": "#E5E510",
+        "blue": "#2472C8",
+        "magenta": "#BC3FBC",
+        "cyan": "#11A8CD",
+        "white": "#E5E5E5",
+        "brightBlack": "#666666",
+        "brightRed": "#F14C4C",
+        "brightGreen": "#23D18B",
+        "brightYellow": "#F5F543",
+        "brightBlue": "#3B8EEA",
+        "brightMagenta": "#D670D6",
+        "brightCyan": "#29B8DB",
+        "brightWhite": "#FFFFFF"
+      }
+    }
+  },
+  "dusk": {
+    "dark": true,
+    "tintedTab": false,
+    "colors": {
+      "frame": "#1E2227",
+      "card": "#282C34",
+      "popup": "#2F343E",
+      "text": "#ABB2BF",
+      "textMuted": "#929BAB",
+      "textDim": "#737D8F",
+      "accent": "#61AFEF",
+      "accentFill": "#4D78CC",
+      "selection": "#3E4451",
+      "warning": "#E5C07B",
+      "error": "#E06C75",
+      "git": {
+        "modified": "#61AFEF",
+        "added": "#98C379"
+      },
+      "syntax": {
+        "text": "#ABB2BF"
+      },
+      "ansi": {
+        "black": "#3F4451",
+        "red": "#E06C75",
+        "green": "#98C379",
+        "yellow": "#E5C07B",
+        "blue": "#61AFEF",
+        "magenta": "#C678DD",
+        "cyan": "#56B6C2",
+        "white": "#ABB2BF",
+        "brightBlack": "#838C9D",
+        "brightRed": "#EF7B84",
+        "brightGreen": "#A9D18D",
+        "brightYellow": "#F0CD8E",
+        "brightBlue": "#7ABEF5",
+        "brightMagenta": "#D394E5",
+        "brightCyan": "#6CC5D0",
+        "brightWhite": "#D7DAE0"
+      }
+    }
+  },
+  "veil-night": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#0A0B0D",
+      "card": "#101114",
+      "popup": "#1C1E23",
+      "text": "#F4F5F8",
+      "textMuted": "#A8AFBC",
+      "textDim": "#828995",
+      "accent": "#8DBBFF",
+      "accentFill": "#3A6FCC",
+      "selection": "#2B4A78",
+      "warning": "#F1C97B",
+      "error": "#FFBFBF",
+      "git": {
+        "modified": "#90BCF6",
+        "added": "#66D0A8"
+      },
+      "syntax": {
+        "text": "#F4F5F8"
+      },
+      "ansi": {
+        "black": "#2A2E36",
+        "red": "#F7A494",
+        "green": "#A3DBB3",
+        "yellow": "#F0D987",
+        "blue": "#90BCF6",
+        "magenta": "#E3C4E8",
+        "cyan": "#7FE3DE",
+        "white": "#D5DAE2",
+        "brightBlack": "#808794",
+        "brightRed": "#FFBFBF",
+        "brightGreen": "#B9E8C6",
+        "brightYellow": "#F7E6A6",
+        "brightBlue": "#B4D4FF",
+        "brightMagenta": "#EED6F2",
+        "brightCyan": "#A6F0EC",
+        "brightWhite": "#F4F5F8"
+      }
+    }
+  },
+  "veil-umber": {
+    "dark": true,
+    "tintedTab": true,
+    "colors": {
+      "frame": "#0D0B09",
+      "card": "#14110E",
+      "popup": "#221D18",
+      "text": "#F8F5EF",
+      "textMuted": "#B8AD9E",
+      "textDim": "#91877A",
+      "accent": "#F0B463",
+      "accentFill": "#9A5E14",
+      "selection": "#4A3A22",
+      "warning": "#F2C96D",
+      "error": "#FFBFB7",
+      "git": {
+        "modified": "#92BDEF",
+        "added": "#8FCB8A"
+      },
+      "syntax": {
+        "text": "#F8F5EF"
+      },
+      "ansi": {
+        "black": "#2E2924",
+        "red": "#F5A691",
+        "green": "#C1D79D",
+        "yellow": "#F2CE7A",
+        "blue": "#92BDEF",
+        "magenta": "#EAC4DA",
+        "cyan": "#9FDACB",
+        "white": "#DDD4C6",
+        "brightBlack": "#8F887D",
+        "brightRed": "#FFBFB7",
+        "brightGreen": "#D3E4B5",
+        "brightYellow": "#F7DC9A",
+        "brightBlue": "#B7D1F2",
+        "brightMagenta": "#F2D6E6",
+        "brightCyan": "#B8E6DA",
+        "brightWhite": "#F8F5EF"
+      }
+    }
+  }
+}
