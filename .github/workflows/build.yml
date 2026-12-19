@@ -28,7 +28,10 @@ jobs:
         run: |
           $commit = "${{ github.sha }}"
           $info = "target/release/winc-python-run.exe"
-          $output = & $info --build-info
+          # PowerShell can lose stdout from a GUI-subsystem Windows executable
+          # when it is invoked directly. Run it through cmd so the provenance
+          # line is captured reliably on the hosted runner.
+          $output = cmd /c "`"$info`" --build-info"
           if ($LASTEXITCODE -ne 0 -or $output -notmatch [regex]::Escape($commit)) {
             throw "Executable provenance does not match $commit. Output: $output"
           }
