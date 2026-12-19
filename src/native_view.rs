@@ -4700,6 +4700,29 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 );
                 0
             }
+            WM_NCHITTEST => {
+                let mut point = POINT {
+                    x: (lp as u16 as i16) as i32,
+                    y: ((lp >> 16) as u16 as i16) as i32,
+                };
+                if ScreenToClient(hwnd, &mut point) == 0 {
+                    return HTTRANSPARENT as LRESULT;
+                }
+                let mut client = RECT::default();
+                GetClientRect(hwnd, &mut client);
+                let right = if state.clip.width > 0 {
+                    state.clip.width.min(client.right)
+                } else {
+                    client.right
+                };
+                let top = state.clip.inset.max(0);
+                let bottom = (client.bottom - state.clip.bottom).max(top);
+                if point.x >= 0 && point.x < right && point.y >= top && point.y < bottom {
+                    HTCLIENT as LRESULT
+                } else {
+                    HTTRANSPARENT as LRESULT
+                }
+            }
             WM_KEYDOWN | WM_SYSKEYDOWN => {
                 if state.key(0, wp as u16) {
                     0

@@ -60,6 +60,7 @@ pub struct Dock {
     sidebar: Cell<Option<(Instant, i32, i32, f64)>>,
     client: Cell<[i32; 2]>,
     host_change: Cell<Option<Instant>>,
+    host_drag: Cell<Option<Instant>>,
     scale: Cell<f64>,
     area: Cell<Area>,
     grip: crate::splitter::Splitter,
@@ -192,6 +193,7 @@ impl Dock {
             sidebar: Cell::new(None),
             client: Cell::new([0; 2]),
             host_change: Cell::new(None),
+            host_drag: Cell::new(None),
             scale: Cell::new(0.),
             area: Cell::new(Area::Overlay),
             grip: crate::splitter::Splitter::new(web.hwnd(), proxy),
@@ -208,7 +210,7 @@ impl Dock {
             .get()
             .is_some_and(|t| t.elapsed() < Duration::from_millis(420))
     }
-    fn editor_x(&self, width: i32, scale: f64) -> i32 {
+    fn editor_x(&self, width: i32, scale: f64, refresh: bool) -> i32 {
         let px = |n: f64| (n * scale).round() as i32;
         let old = self.sidebar.get();
         if self.settling()
@@ -217,10 +219,11 @@ impl Dock {
             return ((x as f64 * scale / old_scale).round() as i32)
                 .clamp(px(6.), (width - px(265.)).max(px(6.)));
         }
+        let cache = if refresh { 16 } else { 75 };
         if let Some((at, x, w, s)) = old
             && width == w
             && scale == s
-            && at.elapsed() < Duration::from_millis(75)
+            && at.elapsed() < Duration::from_millis(cache)
         {
             return x;
         }
@@ -245,6 +248,31 @@ impl Dock {
         self.sidebar.set(Some((Instant::now(), x, width, scale)));
         x
     }
+    fn host_captured(owner: HWND) -> bool {
+        let mut info = GUITHREADINFO {
+            cbSize: std::mem::size_of::<GUITHREADINFO>() as u32,
+            ..Default::default()
+        };
+        let thread = unsafe { GetWindowThreadProcessId(owner, null_mut()) };
+        thread != 0
+            && unsafe { GetGUIThreadInfo(thread, &mut info) } != 0
+            && info.hwndCapture == owner
+    }
+    fn update_host_drag(&self, owner: HWND, width: i32, bottom: i32) -> bool {
+        let captured = Self::host_captured(owner) && self.client.get() == [width, bottom];
+        if captured {
+            self.host_drag.set(Some(Instant::now()));
+            return true;
+        }
+        self.host_drag
+            .get()
+            .is_some_and(|at| at.elapsed() < Duration::from_millis(180))
+    }
+    pub fn host_dragging(&self) -> bool {
+        self.host_drag
+            .get()
+            .is_some_and(|at| at.elapsed() < Duration::from_millis(180))
+    }
     pub fn layout(
         &self,
         web: &NativeView,
@@ -257,22 +285,31 @@ impl Dock {
         if previous != [0; 2] && previous != [width, bottom] {
             self.host_transition();
         }
+        let owner = unsafe { GetParent(self.hwnd) };
+        let host_drag = self.update_host_drag(owner, width, bottom);
+        let previous_left = self.sidebar.get().map(|(_, x, w, s)| (x, w, s));
         let left = self
             .sidebar
             .get()
             .filter(|&(_, _, w, s)| {
                 matches!(area, Area::Shared | Area::Resizing(_)) && w == width && s == scale
             })
-            .map_or_else(|| self.editor_x(width, scale), |(_, x, _, _)| x);
+            .map_or_else(|| self.editor_x(width, scale, host_drag), |(_, x, _, _)| x);
+        if previous == [width, bottom]
+            && previous_left.is_some_and(|(x, w, s)| w == width && s == scale && x != left)
+        {
+            self.host_drag.set(Some(Instant::now()));
+        }
         // Keep one physical pixel of the native card edge available for
         // measuring the two rounded corners during divider drags.
         let width =
             (width - left - (6. * scale).round() as i32 - i32::from(area != Area::Overlay)).max(1);
         let owner = unsafe { GetParent(self.hwnd) };
+        let monitor = monitor_size(owner);
         let size = if area == Area::Overlay {
-            backing_size([width, room], monitor_size(owner))
+            backing_size([width, room], monitor)
         } else {
-            [width, terminal_height(bottom, height, scale)]
+            [width.max(monitor[0].min(4096)), terminal_height(bottom, height, scale)]
         };
         let rect = [left, bottom - size[1], width, size[1]];
         let previous = self.inset.get();
@@ -329,14 +366,10 @@ impl Dock {
             self.shift.set(0);
             self.scale.set(scale);
         }
-        if self.bounds.get() != rect {
-            // The native child presents its own complete bitmap. Copying
-            // stale pixels during simultaneous move/resize produces ghosts.
-            let flags = SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOCOPYBITS;
-            if unsafe { SetWindowPos(self.hwnd, null_mut(), left, top, width, room, flags) } != 0 {
-                self.bounds.set(rect);
-            }
-        }
+        let old_bounds = self.bounds.get();
+        let horizontal = old_bounds[1] == rect[1]
+            && old_bounds[3] == rect[3]
+            && (old_bounds[0] != rect[0] || old_bounds[2] != rect[2]);
         self.inset.set(inset);
         let bottom_clip = (size[1] - room).max(0);
         let host_divider = area != Area::Overlay;
@@ -347,7 +380,27 @@ impl Dock {
         }
         let [right, header] = area.controls(scale);
         web.clip(inset, width, right, header, bottom_clip);
-        self.frame.set(Frame::Repaint);
+        let prepared = horizontal && !reflow;
+        if prepared {
+            web.present_frame();
+        }
+        let moved = if old_bounds != rect {
+            // The native child presents its own complete bitmap. Copying
+            // stale pixels during simultaneous move/resize produces ghosts.
+            let mut flags = SWP_NOACTIVATE | SWP_NOOWNERZORDER;
+            if !horizontal {
+                flags |= SWP_NOZORDER | SWP_NOCOPYBITS;
+            }
+            if unsafe { SetWindowPos(self.hwnd, null_mut(), left, top, width, room, flags) } != 0 {
+                self.bounds.set(rect);
+                true
+            } else {
+                false
+            }
+        } else {
+            true
+        };
+        self.frame.set(if prepared && moved { Frame::Clean } else { Frame::Repaint });
     }
     pub fn controls(&self) -> [i32; 2] {
         if matches!(self.area.get(), Area::Resizing(_)) {

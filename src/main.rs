@@ -1385,7 +1385,8 @@ impl ApplicationHandler<String> for App {
             {
                 self.save()
             }
-            let moving = self.terminal.as_ref().is_some_and(terminal::Terminal::moving);
+            let moving = self.terminal.as_ref().is_some_and(terminal::Terminal::moving)
+                || self.embed.as_ref().is_some_and(|dock| dock.host_dragging());
             if !moving
                 && !self.native.active
                 && !self.bridge.attached
@@ -1449,7 +1450,9 @@ impl ApplicationHandler<String> for App {
                 slide.begin_if_ready(Instant::now());
             }
         }
-        if self.terminal.as_ref().is_some_and(terminal::Terminal::moving) {
+        if self.terminal.as_ref().is_some_and(terminal::Terminal::moving)
+            || self.embed.as_ref().is_some_and(|dock| dock.host_dragging())
+        {
             // Include painting in the frame budget. Waiting again after a
             // costly paint adds input lag, especially with a large console.
             let deadline = motion::resize_deadline(frame_start)
