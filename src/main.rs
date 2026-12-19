@@ -38,6 +38,9 @@ use winit::{
     platform::windows::WindowAttributesExtWindows,
     window::{ResizeDirection, Window, WindowId},
 };
+mod build_info {
+    include!(concat!(env!("OUT_DIR"), "/build_info.rs"));
+}
 fn report(err: &str) {
     let _ = fs::create_dir_all(base());
     let _ = fs::write(base().join("last-error.txt"), err);
@@ -58,6 +61,10 @@ fn main() {
 }
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["--build-info"] {
+        println!("winc-python-run {} commit {}", env!("CARGO_PKG_VERSION"), build_info::COMMIT);
+        return Ok(());
+    }
     if let [mode, exe, paths @ ..] = &args[..]
         && mode == "--open-winc"
     {

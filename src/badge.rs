@@ -553,10 +553,10 @@ impl Tip {
             1 => w!("切换到终端"),
             2 => w!("切换到 Git"),
             _ => match (open, running) {
-                (true, true) => w!("收起 Run 窗口  (Alt+4) · 任务运行中"),
-                (true, false) => w!("收起 Run 窗口  (Alt+4)"),
-                (false, true) => w!("显示 Run 窗口  (Alt+4) · 任务运行中"),
-                (false, false) => w!("显示 Run 窗口  (Alt+4)"),
+                (true, true) => w!("收起 Run 窗口  (状态栏 Run 图标) · 任务运行中"),
+                (true, false) => w!("收起 Run 窗口  (状态栏 Run 图标)"),
+                (false, true) => w!("显示 Run 窗口  (状态栏 Run 图标) · 任务运行中"),
+                (false, false) => w!("显示 Run 窗口  (状态栏 Run 图标)"),
             },
         };
         let info = TTTOOLINFOW {

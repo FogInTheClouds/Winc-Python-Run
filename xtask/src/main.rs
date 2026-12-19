@@ -105,7 +105,7 @@ fn package(root: &Path, winc: &Path, offline: bool) -> Result<()> {
         .ok_or("Missing winc-python-run package in Cargo metadata")?;
     if package.version != manifest.version
         || package.license.as_deref() != Some(manifest.license.as_str())
-        || manifest.id != "local.winc-python-run"
+        || manifest.id != "fogintheclouds.python-run"
         || manifest.manifest_version != 1
         || manifest.kind != "declarative"
     {

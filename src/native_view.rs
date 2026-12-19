@@ -2728,9 +2728,9 @@ impl State {
                 "hide",
                 "hide",
                 if self.prefs.dock {
-                    "收起 Run  Alt+4"
+                    "收起 Run  状态栏 Run 图标"
                 } else {
-                    "最小化 Run  Alt+4"
+                    "最小化 Run  状态栏 Run 图标"
                 },
             ),
         ]

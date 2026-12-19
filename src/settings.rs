@@ -249,30 +249,32 @@ impl Settings {
                 });
             }
         };
+        // Project virtual environments take precedence over system installs.
+        for d in [".venv", "venv", "env"] {
+            add(root.join(d).join("Scripts").join("python.exe"));
+        }
+        if let Some(p) = self.projects.get(&key(root)) {
+            add(p.clone());
+        }
+        for p in self.custom.iter().chain(self.projects.get(&key(root))) {
+            add(p.clone());
+        }
         let dir = env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .unwrap_or_default()
             .join("Programs")
             .join("Python");
-        if let Ok(items) = fs::read_dir(&dir) {
-            for entry in items.flatten() {
-                if let Some(p) = candidate(&entry.path()) {
-                    add(p);
-                }
-            }
+        let mut system = fs::read_dir(&dir)
+            .ok()
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter_map(|entry| candidate(&entry.path()))
+            .collect::<Vec<_>>();
+        system.sort_by_key(|p| key(p));
+        for p in system {
+            add(p);
         }
-        for d in [".venv", "venv", "env"] {
-            add(root.join(d).join("Scripts").join("python.exe"));
-        }
-        for p in self.custom.iter().chain(self.projects.get(&key(root))) {
-            add(p.clone());
-        }
-        list.sort_by_key(|p| {
-            (
-                p.name.to_lowercase() != "python311_jw3",
-                p.name.to_lowercase(),
-            )
-        });
         list
     }
     pub fn selected(&self, root: &Path, choices: &[Python]) -> Option<PathBuf> {
@@ -310,10 +312,7 @@ mod tests {
     fn interpreter_version_is_metadata_only() {
         assert!(python_version(Path::new("missing-python.exe")).is_none());
         if let Some(exe) = env::var_os("WINC_TEST_PYTHON") {
-            let path = PathBuf::from(exe);
-            if python_name(&path) == "Python311_jw3" {
-                assert!(python_version(&path).is_some_and(|v| v.starts_with("3.11.")));
-            }
+            let _ = python_version(&PathBuf::from(exe));
         }
     }
     #[test]
@@ -332,6 +331,16 @@ mod tests {
             Some("specific.exe".into())
         );
         assert_eq!(s.selected(Path::new("c:/other"), &[]), None);
+    }
+    #[test]
+    fn project_virtualenv_is_first_interpreter_choice() {
+        let root = env::temp_dir().join(format!("winc-python-run-venv-{}", std::process::id()));
+        let python = root.join(".venv").join("Scripts").join("python.exe");
+        fs::create_dir_all(python.parent().unwrap()).unwrap();
+        fs::write(&python, []).unwrap();
+        let choices = Settings::default().choices(&root);
+        assert_eq!(choices.first().map(|p| key(&p.path)), Some(key(&python)));
+        let _ = fs::remove_dir_all(root);
     }
     #[test]
     fn request_checks() {

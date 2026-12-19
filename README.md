@@ -8,7 +8,7 @@ Winc 的 Python® 运行插件，适用于 Windows x64 和 Winc 0.3.601 及以�
 
 1. 下载 `Winc-Python-Run-<版本>.zip`。[GitHub Releases](https://github.com/FogInTheClouds/Winc-Python-Run/releases/latest)
 2. 在 Winc 中打开 **设置 → 插件 → 添加插件**，选中 ZIP，核对进程权限后启用。
-3. 打开本地 `.py` 或 `.pyw` 文件，按 `Ctrl+Shift+F10` 运行，按 `Alt+4` 显示或收起 Run。
+3. 打开本地 `.py` 或 `.pyw` 文件，按 `Ctrl+Shift+F10` 运行，按 `状态栏 Run 图标` 显示或收起 Run。
 
 解释器切换、快捷键和输出保留见[使用说明](plugins/python-run/README.md)。
 

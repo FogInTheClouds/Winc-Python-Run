@@ -2,7 +2,7 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "declarative",
-  "id": "local.winc-python-run",
+  "id": "fogintheclouds.python-run",
   "name": "Python Run",
   "version": "1.0.0",
   "winc": ">=0.3.601",
@@ -137,7 +137,7 @@
       },
       {
         "command": "show",
-        "title": "显示 / 收起 Run 窗口                     Alt+4",
+        "title": "显示 / 收起 Run 窗口                     状态栏 Run 图标",
         "where": [
           "editor",
           "file",
@@ -175,9 +175,13 @@
       },
       {
         "command": "show",
-        "title": "显示 / 收起 Run 窗口  (Alt+4)",
+        "title": "显示 / 收起 Run 窗口  (状态栏 Run 图标)",
         "where": "statusBar",
         "when": {
+          "extensions": [
+            "py",
+            "pyw"
+          ],
           "platforms": [
             "windows"
           ],
@@ -209,16 +213,6 @@
             "py",
             "pyw"
           ],
-          "platforms": [
-            "windows"
-          ],
-          "remote": false
-        }
-      },
-      {
-        "command": "show",
-        "key": "alt+4",
-        "when": {
           "platforms": [
             "windows"
           ],

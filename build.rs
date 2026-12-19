@@ -1,6 +1,22 @@
 use std::{env, path::PathBuf, process::Command};
 
 fn main() {
+    println!("cargo:rerun-if-env-changed=GITHUB_SHA");
+    let commit = std::env::var("GITHUB_SHA").ok().filter(|s| !s.is_empty()).or_else(|| {
+        std::process::Command::new("git")
+            .args(["rev-parse", "HEAD"])
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())
+    }).unwrap_or_else(|| "unknown".to_owned());
+    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
+    std::fs::write(
+        out.join("build_info.rs"),
+        format!("pub const COMMIT: &str = {:?};\n", commit),
+    ).unwrap();
+    println!("cargo:rerun-if-changed=.git/HEAD");
+
     // Windows requires an OS compatibility manifest for layered child HWNDs.
     println!("cargo:rerun-if-changed=src/app.manifest");
     if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
