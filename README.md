@@ -14,6 +14,8 @@ Winc 的 Python® 运行插件，适用于 Windows x64 和 Winc 0.3.601 及以�
 
 ## 构建
 
+GitHub Actions 的 `Build Windows plugin` 工作流会将完整插件目录上传到 `Winc-Python-Run-<commit>`。发布时将 artifact 内的 `plugins/python-run/` 放入仓库的对应目录。Actions 会核对安装目录里 exe 的 SHA-256、生成它的工作流运行及源码提交。登记的 `commit` 填入包含 exe 的发布提交完整 SHA。
+
 在 Windows x64 上使用 `x86_64-pc-windows-gnu` 工具链。将 MinGW-w64 的 `windres` 加入 `PATH`，并准备一个用于校验安装包的 `winc.exe`。
 
 ```powershell

@@ -15,7 +15,8 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 const TARGET: &str = "x86_64-pc-windows-gnu";
 const PLUGIN_DIR: &str = "plugins/python-run";
-const EXE: &str = "winc-python-run.exe";
+const EXE: &str = "fogintheclouds.python-run.exe";
+const BUILD_EXE: &str = "winc-python-run.exe";
 const NOTICES: &str = "THIRD-PARTY-NOTICES.txt";
 const PLUGIN_FILES: &[&str] = &[
     "plugin.json",
@@ -159,7 +160,7 @@ fn package(root: &Path, winc: &Path, offline: bool) -> Result<()> {
             .target_directory
             .join(TARGET)
             .join("release")
-            .join(EXE),
+            .join(BUILD_EXE),
     )?;
     for path in [root, cargo_home.as_path()] {
         verify_remapped(&executable, path)?;
@@ -235,8 +236,6 @@ fn package(root: &Path, winc: &Path, offline: bool) -> Result<()> {
     binary_zip.persist(output.join(&binary))?;
     source_zip.persist(output.join(&source))?;
     write_file(&output.join("SHA256SUMS.txt"), checksums.as_bytes())?;
-    write_file(&plugin.join(NOTICES), notices.as_bytes())?;
-    write_file(&plugin.join(EXE), &executable)?;
     print!("{checksums}");
     Ok(())
 }

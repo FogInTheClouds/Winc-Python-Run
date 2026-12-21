@@ -5,9 +5,15 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
+
+env:
+  PLUGIN_DIR: plugins/python-run
+  PLUGIN_EXE: fogintheclouds.python-run.exe
 
 jobs:
   build:
@@ -15,33 +21,113 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build from this commit
-        shell: pwsh
-        run: cargo build --release --locked
+      - name: Test project interpreter priority
+        run: cargo test --locked project_virtualenv_is_first_interpreter_choice
 
-      - name: Verify executable provenance
+      - name: Build and stage plugin from this commit
         shell: pwsh
         run: |
-          $commit = "${{ github.sha }}"
-          $info = "target/release/winc-python-run.exe"
-          # PowerShell can lose stdout from a GUI-subsystem Windows executable
-          # when it is invoked directly. Run it through cmd so the provenance
-          # line is captured reliably on the hosted runner.
-          $output = cmd /c "`"$info`" --build-info"
-          if ($LASTEXITCODE -ne 0 -or $output -notmatch [regex]::Escape($commit)) {
-            throw "Executable provenance does not match $commit. Output: $output"
-          }
-          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
-          Copy-Item $info artifacts/winc-python-run.exe
-          Set-Content -NoNewline artifacts/BUILD-COMMIT.txt $commit
-          (Get-FileHash artifacts/winc-python-run.exe -Algorithm SHA256).Hash + "  winc-python-run.exe" | Set-Content artifacts/SHA256SUMS.txt
+          cargo build --release --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Upload verified artifact
+          $manifest = Get-Content -LiteralPath "$env:PLUGIN_DIR/plugin.json" -Raw -Encoding utf8 | ConvertFrom-Json
+          $command = '${plugin:dir}/' + $env:PLUGIN_EXE
+          $commands = @($manifest.permissions.command) + @($manifest.contributes.commands.command)
+          if ($manifest.id + '.exe' -cne $env:PLUGIN_EXE -or
+              $commands.Count -eq 0 -or ($commands | Where-Object { $_ -cne $command })) {
+            throw "Plugin manifest does not use the executable named after its ID"
+          }
+
+          $staged = "artifact/$env:PLUGIN_DIR"
+          New-Item -ItemType Directory -Force -Path $staged | Out-Null
+          Get-ChildItem -LiteralPath $env:PLUGIN_DIR -File |
+            Where-Object { $_.Extension -ne '.exe' -and $_.Name -notin @('BUILD-COMMIT.txt', 'BUILD-RUN.txt', 'SHA256SUMS.txt') } |
+            Copy-Item -Destination $staged
+          $exe = Join-Path $staged $env:PLUGIN_EXE
+          Copy-Item -LiteralPath target/release/winc-python-run.exe -Destination $exe
+          $buildInfo = cmd /d /c "`"$exe`" --build-info 2>&1"
+          if ($LASTEXITCODE -ne 0 -or ($buildInfo -join "`n") -cne "winc-python-run $($manifest.version) commit $env:GITHUB_SHA") {
+            throw "Staged executable build info does not match checkout: $buildInfo"
+          }
+
+          Set-Content -LiteralPath "$staged/BUILD-COMMIT.txt" -Value $env:GITHUB_SHA
+          Set-Content -LiteralPath "$staged/BUILD-RUN.txt" -Value $env:GITHUB_RUN_ID
+          $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+          Set-Content -LiteralPath "$staged/SHA256SUMS.txt" -Value "$hash  $env:PLUGIN_EXE"
+
+      - name: Verify executable installed from the repository
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Join-Path $env:PLUGIN_DIR $env:PLUGIN_EXE
+          $commitFile = "$env:PLUGIN_DIR/BUILD-COMMIT.txt"
+          $runFile = "$env:PLUGIN_DIR/BUILD-RUN.txt"
+          $checksums = "$env:PLUGIN_DIR/SHA256SUMS.txt"
+          if (Test-Path -LiteralPath "$env:PLUGIN_DIR/winc-python-run.exe") {
+            throw "The obsolete executable is still in the plugin directory"
+          }
+          if (!(Test-Path -LiteralPath $exe)) {
+            $metadata = @($commitFile, $runFile, $checksums) | Where-Object { Test-Path -LiteralPath $_ }
+            if ($env:GITHUB_REF_TYPE -eq 'tag' -or $metadata) {
+              throw "The published plugin executable is missing"
+            }
+            Write-Host "Source checkout. The executable will be available in the workflow artifact."
+            exit 0
+          }
+
+          $commit = (Get-Content -LiteralPath $commitFile -Raw).Trim()
+          $runId = (Get-Content -LiteralPath $runFile -Raw).Trim()
+          if ($commit -cnotmatch '^[0-9a-f]{40}$' -or $runId -notmatch '^[0-9]+$') {
+            throw "Invalid source commit or GitHub Actions run ID"
+          }
+
+          git merge-base --is-ancestor $commit HEAD
+          if ($LASTEXITCODE -ne 0) { throw "The recorded source commit is not in this checkout's history" }
+          git diff --quiet $commit HEAD -- Cargo.toml Cargo.lock build.rs .cargo src web
+          if ($LASTEXITCODE -ne 0) { throw "Build inputs changed after the executable was produced" }
+
+          $runJson = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId"
+          if ($LASTEXITCODE -ne 0) { throw "Could not read GitHub Actions run $runId" }
+          $run = $runJson | ConvertFrom-Json
+          if ($run.head_sha -cne $commit -or $run.conclusion -ne 'success' -or
+              $run.path -ne '.github/workflows/build.yml' -or
+              $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY -or
+              $run.event -notin @('push', 'workflow_dispatch')) {
+            throw "Actions run $runId did not successfully build $commit from this repository"
+          }
+
+          $artifact = Join-Path $env:RUNNER_TEMP "verified-plugin-$runId"
+          gh run download $runId --repo $env:GITHUB_REPOSITORY --name "Winc-Python-Run-$commit" --dir $artifact
+          if ($LASTEXITCODE -ne 0) { throw "Could not download the recorded build artifact" }
+          $built = Join-Path $artifact "$env:PLUGIN_DIR/$env:PLUGIN_EXE"
+          if (!(Test-Path -LiteralPath $built)) {
+            # Older runs archived a single executable at the artifact root.
+            $built = Join-Path $artifact 'winc-python-run.exe'
+          }
+          $publishedHash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+          $builtHash = (Get-FileHash -LiteralPath $built -Algorithm SHA256).Hash
+          $recordedHash = (Get-Content -LiteralPath $checksums -Raw).Trim()
+          if ($publishedHash -ne $builtHash -or $recordedHash -ne "$publishedHash  $env:PLUGIN_EXE") {
+            throw "The executable installed from the repository does not match the recorded Actions build"
+          }
+
+          $manifest = Get-Content -LiteralPath "$env:PLUGIN_DIR/plugin.json" -Raw -Encoding utf8 | ConvertFrom-Json
+          $buildInfo = cmd /d /c "`"$exe`" --build-info 2>&1"
+          if ($LASTEXITCODE -ne 0 -or ($buildInfo -join "`n") -cne "winc-python-run $($manifest.version) commit $commit") {
+            throw "Published executable build info does not match the recorded source commit: $buildInfo"
+          }
+
+      - name: Upload verified plugin build
         uses: actions/upload-artifact@v4
         with:
           name: Winc-Python-Run-${{ github.sha }}
-          path: artifacts
+          path: artifact/
+          if-no-files-found: error

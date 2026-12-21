@@ -12,7 +12,7 @@
   "permissions": [
     {
       "kind": "process",
-      "command": "${plugin:dir}/winc-python-run.exe",
+      "command": "${plugin:dir}/fogintheclouds.python-run.exe",
       "args": [
         "--winc"
       ]
@@ -23,7 +23,7 @@
       {
         "id": "run",
         "title": "Run · 运行 Python 文件",
-        "command": "${plugin:dir}/winc-python-run.exe",
+        "command": "${plugin:dir}/fogintheclouds.python-run.exe",
         "args": [
           "--winc",
           "run",
@@ -48,7 +48,7 @@
       {
         "id": "choose",
         "title": "Python 解释器…",
-        "command": "${plugin:dir}/winc-python-run.exe",
+        "command": "${plugin:dir}/fogintheclouds.python-run.exe",
         "args": [
           "--winc",
           "choose",
@@ -72,7 +72,7 @@
       {
         "id": "show",
         "title": "显示 / 收起 Run 窗口",
-        "command": "${plugin:dir}/winc-python-run.exe",
+        "command": "${plugin:dir}/fogintheclouds.python-run.exe",
         "args": [
           "--winc",
           "show",
@@ -92,7 +92,7 @@
       {
         "id": "stop",
         "title": "停止当前 Run 进程",
-        "command": "${plugin:dir}/winc-python-run.exe",
+        "command": "${plugin:dir}/fogintheclouds.python-run.exe",
         "args": [
           "--winc",
           "stop",
